@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум · Пробный экзамен</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-turns="0">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5q0-1.6 1.5-.7l12 7.3q1.3.9 0 1.8l-12 7.3q-1.5.9-1.5-.7Z"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3.5 9a9 9 0 1 1 0 6M3 3v6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4.5 18 3-9H22"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="teacher" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 4 12 0v-6m4-2v7"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M10 4q.8 9 9 9-8.2.5-9 9-.7-8.5-8-9 7.3-.5 8-9ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.5 16 4.5 16 0v-13M4 12c0 4.5 16 4.5 16 0"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8V3Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="log" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5842ce"/>
+          <path d="M6 29C15 29 14 10 20 10S25 29 34 29" stroke="white" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M6 29Q22 29 26 19Q29 11 34 11" stroke="#b3f0d7" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>Практикум
+      </div>
+      <span class="subject">Теория вероятностей и матстатистика</span>
+      <div class="actions">
+        <button id="demo" class="soft" disabled><svg><use href="#play"/></svg>Демо</button>
+        <button id="new" disabled><svg><use href="#restart"/></svg>Новый вариант</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1 id="page-title">Пробный экзамен</h1>
+      <span class="variant" id="variant"></span>
+      <div class="score"><svg><use href="#cup"/></svg><strong id="points">0</strong><span>из 12 баллов</span></div>
+    </div>
+    <ol id="progress" aria-label="Задания"></ol>
+    <div id="status" role="status"></div>
+    <div class="grid">
+      <section>
+        <article class="card" id="exam">
+          <div class="eyebrow" id="step"></div>
+          <h2 id="topic">Загрузка задания…</h2>
+          <div id="question"></div>
+          <div id="hint"></div>
+          <form id="solve" hidden>
+            <div id="options"></div>
+            <label id="label" for="answer">Ваш ответ</label>
+            <div class="row">
+              <input id="answer" placeholder="Введите число" autocomplete="off" inputmode="decimal" maxlength="40">
+              <button id="submit" class="primary">Проверить <svg><use href="#arrow"/></svg></button>
+            </div>
+            <small id="note"></small>
+          </form>
+        </article>
+        <article id="results" class="card" hidden></article>
+        <div id="rules"><svg><use href="#book"/></svg>С первой попытки — 2 балла, после подсказки — 1. Решения откроются в конце.</div>
+      </section>
+      <aside class="card">
+        <div class="aside-head"><h2><svg><use href="#activity"/></svg>Работа агентов</h2>
+          <button id="journal" class="link" disabled><svg><use href="#log"/></svg>Журнал</button>
+        </div>
+        <div id="agents" aria-live="polite"></div>
+        <div id="memory"></div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="settings">
+    <form id="start">
+      <button class="x" type="button" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+      <h2>Новый вариант</h2>
+      <label for="number">Номер варианта от 1 до 9999</label>
+      <input id="number" type="number" value="10" min="1" max="9999" required>
+      <p>Текущий результат и журнал сбросятся.</p>
+      <button class="primary">Начать экзамен</button>
+    </form>
+  </dialog>
+  <dialog id="history">
+    <button class="x" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <h2>Журнал сеанса</h2>
+    <div id="records"></div>
+  </dialog>
+</body>
+</html>

@@ -8,8 +8,13 @@ class Tutor:
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
         torch.set_num_threads(4)
-        self.tokenizer = AutoTokenizer.from_pretrained(MODEL)
-        self.net = AutoModelForCausalLM.from_pretrained(MODEL).eval()
+        # Prefer the local cache so demonstrations also work without Wi-Fi.
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
+            self.net = AutoModelForCausalLM.from_pretrained(MODEL, local_files_only=True).eval()
+        except OSError:
+            self.tokenizer = AutoTokenizer.from_pretrained(MODEL)
+            self.net = AutoModelForCausalLM.from_pretrained(MODEL).eval()
 
     def choose(self, report):
         prompt = (
