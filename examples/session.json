@@ -1,0 +1,251 @@
+{
+  "variant": 10,
+  "turns": [
+    {
+      "before": {
+        "index": 0,
+        "points": 0,
+        "errors": {}
+      },
+      "question": "Линия I даёт 20% выпуска, остальное даёт линия II. Доля брака на I — 8%, на II — 2%. Деталь бракованная. Какова вероятность, что она с I? Ответ в долях.",
+      "user": "0,08",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Тема «Байес». Первая ошибка. Выбери подсказку.",
+        "action": "hint",
+        "context": "Bayes: prior 20%, defect rates 8% and 2%. Find P(I given defect).",
+        "strategies": [
+          "Distinguish inverse conditional probabilities.",
+          "Count defects in a batch of 10000."
+        ],
+        "tool": "check",
+        "answer": 0.08,
+        "target": 0.5,
+        "correct": false
+      },
+      "llm": {
+        "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "prompt": "You tutor a statistics student. Choose the most useful hint for this mistake. Reply with A or B only.\nBayes: prior 20%, defect rates 8% and 2%. Find P(I given defect).\nStudent answer: 0.08. Correct answer: 0.5.\nA: Distinguish inverse conditional probabilities.\nB: Count defects in a batch of 10000.\nBest hint:",
+        "probabilities": [
+          0.7310585975646973,
+          0.2689414322376251
+        ],
+        "choice": "A"
+      },
+      "after": {
+        "index": 0,
+        "points": 0,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Подсказка. 8% — доля брака среди деталей I. В задаче уже известно, что деталь бракованная. Что теперь считать целым? Попробуйте ещё раз."
+    },
+    {
+      "before": {
+        "index": 0,
+        "points": 0,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "question": "Линия I даёт 20% выпуска, остальное даёт линия II. Доля брака на I — 8%, на II — 2%. Деталь бракованная. Какова вероятность, что она с I? Ответ в долях.",
+      "user": "0,5",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Ответ верный. Переходи дальше.",
+        "action": "accept",
+        "context": "Bayes: prior 20%, defect rates 8% and 2%. Find P(I given defect).",
+        "strategies": [
+          "Distinguish inverse conditional probabilities.",
+          "Count defects in a batch of 10000."
+        ],
+        "tool": "check",
+        "answer": 0.5,
+        "target": 0.5,
+        "correct": true
+      },
+      "after": {
+        "index": 1,
+        "points": 1,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Верно после подсказки. +1"
+    },
+    {
+      "before": {
+        "index": 1,
+        "points": 1,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "question": "X принимает значения 0, 6, 12 с вероятностями 0,25, 0,5 и 0,25. Найдите Var(X).",
+      "user": "18",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Ответ верный. Переходи дальше.",
+        "action": "accept",
+        "context": "Variance of a symmetric discrete distribution.",
+        "strategies": [
+          "Use symmetry.",
+          "Use the second moment."
+        ],
+        "tool": "check",
+        "answer": 18.0,
+        "target": 18.0,
+        "correct": true
+      },
+      "after": {
+        "index": 2,
+        "points": 3,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Верно с первой попытки. +2"
+    },
+    {
+      "before": {
+        "index": 2,
+        "points": 3,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "question": "Независимые одинаково распределённые X имеют среднее μ и дисперсию σ² > 0, конечную. Что сходится по распределению к N(0,1)? A) Среднее X̄   B) √n·(X̄−μ)/σ   C) (X̄−μ)/σ",
+      "user": "B",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Ответ верный. Переходи дальше.",
+        "action": "accept",
+        "context": "Central limit theorem: identify the standardized mean.",
+        "strategies": [
+          "Explain centering.",
+          "Consider variance scaling."
+        ],
+        "tool": "check",
+        "answer": "B",
+        "target": "B",
+        "correct": true
+      },
+      "after": {
+        "index": 3,
+        "points": 5,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Верно с первой попытки. +2"
+    },
+    {
+      "before": {
+        "index": 3,
+        "points": 5,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "question": "У экспоненциального распределения плотность λ exp(−λx), x ≥ 0. Выборка 3, 4, 6, 7. Найдите оценку λ методом максимального правдоподобия.",
+      "user": "0,2",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Ответ верный. Переходи дальше.",
+        "action": "accept",
+        "context": "Exponential rate maximum likelihood estimate.",
+        "strategies": [
+          "Use log likelihood.",
+          "Distinguish rate from mean."
+        ],
+        "tool": "check",
+        "answer": 0.2,
+        "target": 0.2,
+        "correct": true
+      },
+      "after": {
+        "index": 4,
+        "points": 7,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Верно с первой попытки. +2"
+    },
+    {
+      "before": {
+        "index": 4,
+        "points": 7,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "question": "Нормальная выборка объёма 49, известное σ = 3, среднее 5. Найдите верхнюю границу двустороннего 95%-го интервала для μ при z = 1,96.",
+      "user": "5,84",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Ответ верный. Переходи дальше.",
+        "action": "accept",
+        "context": "Upper endpoint of a two-sided confidence interval with known sigma.",
+        "strategies": [
+          "Explain standard error.",
+          "Explain margin of error."
+        ],
+        "tool": "check",
+        "answer": 5.84,
+        "target": 5.84,
+        "correct": true
+      },
+      "after": {
+        "index": 5,
+        "points": 9,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Верно с первой попытки. +2"
+    },
+    {
+      "before": {
+        "index": 5,
+        "points": 9,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "question": "Получено p = 0,032 при α = 0,01. Какой вывод допустим? A) H₀ доказана   B) H₀ отвергаем   C) Нет оснований отвергнуть H₀",
+      "user": "C",
+      "report": {
+        "sender": "Экзаменатор",
+        "recipient": "Наставник",
+        "message": "Ответ верный. Переходи дальше.",
+        "action": "accept",
+        "context": "Interpret p-value 0.032 at significance level 0.01.",
+        "strategies": [
+          "Compare p with alpha.",
+          "Explain failure to reject."
+        ],
+        "tool": "check",
+        "answer": "C",
+        "target": "C",
+        "correct": true
+      },
+      "after": {
+        "index": 6,
+        "points": 11,
+        "errors": {
+          "Байес": 1
+        }
+      },
+      "reply": "Верно с первой попытки. +2"
+    }
+  ],
+  "result": "Итог — 11/12\nСлабые места | Ошибок | Что повторить\nБайес | 1 | Формула полной вероятности\nОтветы\n1. P(I|Б) = 20·8 / (20·8 + 80·2). Ответ — 0.5.\n2. E(X) = 6. Крайние значения отстоят от среднего на 6, поэтому Var(X) = 0,5·6². Ответ — 18.\n3. Дисперсия среднего равна σ²/n. ЦПТ требует деления на σ/√n после центрирования. Ответ — B.\n4. Производная логарифма правдоподобия равна 4/λ − 20. Максимум при λ = 1/5. Ответ — 0.2.\n5. Верхняя граница равна 5 + 1,96·3/7. Ответ — 5.84.\n6. 0,032 > 0,01. Оснований отвергнуть H₀ нет. Её истинность этим не установлена. Ответ — C."
+}
